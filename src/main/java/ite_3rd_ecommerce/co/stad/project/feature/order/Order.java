@@ -42,6 +42,7 @@ public class Order {
     @Column(nullable = false)
     private Boolean isDeleted;
 
+    // test again
     @OneToMany(mappedBy = "order" , cascade = CascadeType.ALL)
     private List<OrderLine> orderLines ;
 }
