@@ -10,6 +10,7 @@ import ite_3rd_ecommerce.co.stad.project.feature.order.dto.CreateOrderRequest;
 import ite_3rd_ecommerce.co.stad.project.feature.order.dto.OrderResponse;
 import ite_3rd_ecommerce.co.stad.project.feature.product.Product;
 import ite_3rd_ecommerce.co.stad.project.feature.product.ProductRepository;
+import ite_3rd_ecommerce.co.stad.project.security.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -40,7 +41,10 @@ public class OrderServiceImpl implements OrderService{
 
         final  Order order = new Order();
         order.setAddress(createOrderRequest.address());
-        order.setCustomerId("Vengroth");
+//        order.setCustomerId("Vengroth");
+
+        order.setCustomerId(SecurityUtils.extractUserId());
+
         order.setDiscount(createOrderRequest.discount());
         order.setRemark(createOrderRequest.remark());
         order.setIsDeleted(false);
