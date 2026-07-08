@@ -36,6 +36,7 @@ public class Order {
     @Column(nullable = false)
     private Boolean status ; // payment
 
+    //test
     @Column(nullable = false)
     private LocalDateTime orderedAt ;
     @Column(nullable = false)
