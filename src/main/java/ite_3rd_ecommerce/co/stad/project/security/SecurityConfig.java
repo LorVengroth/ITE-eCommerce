@@ -65,6 +65,8 @@ public class SecurityConfig {
         // Anonymous , Authenticated , Authorization
         http.authorizeHttpRequests(endpoint -> endpoint
                 .requestMatchers("/api/v1/files/**").permitAll()
+                .requestMatchers("/api/v1/auth/register").permitAll()
+                .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                 .anyRequest().authenticated());
 
         return http.build();

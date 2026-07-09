@@ -18,6 +18,9 @@ repositories {
 }
 
 dependencies {
+	// keycloak dependency
+	implementation 'org.keycloak:keycloak-admin-client:26.0.10'
+	// resource server
 	implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-resource-server'
 	// MapStruct and Lombok
 	compileOnly 'org.mapstruct:mapstruct:1.6.3'
